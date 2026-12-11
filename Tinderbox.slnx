@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Tinderbox.App/Tinderbox.App.csproj" />
+    <Project Path="src/Tinderbox.Core/Tinderbox.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Tinderbox.App.Tests/Tinderbox.App.Tests.csproj" />
+    <Project Path="tests/Tinderbox.Core.Tests/Tinderbox.Core.Tests.csproj" />
+  </Folder>
+</Solution>

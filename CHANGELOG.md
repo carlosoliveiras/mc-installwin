@@ -9,3 +9,4 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - Architecture decision records 0001–0004.
 - Contribution guide and branch rules.
 - MIT licence. Product name Tinderbox (ADR 0005).
+- .NET 10 solution skeleton: `Tinderbox.Core`, `Tinderbox.App` (Avalonia 12), test projects, shared build settings and `docs/development.md`.
