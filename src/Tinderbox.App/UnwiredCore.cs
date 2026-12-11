@@ -1,9 +1,10 @@
+using Tinderbox.Core;
 using Tinderbox.Core.Fabric;
 using Tinderbox.Core.Launcher;
 
-namespace Tinderbox.Core;
+namespace Tinderbox.App;
 
-// shortcut: stand-in until CoreServices.Create exists (Backend 3.4/3.5). Every call reports that Core is not connected.
+// shortcut: non-Windows dev stub. CoreServices.Create works on Windows only, so Linux/macOS dev runs get this.
 internal sealed class UnwiredCore : ILauncherService, IFabricService
 {
     private static TinderboxException NotConnected() =>

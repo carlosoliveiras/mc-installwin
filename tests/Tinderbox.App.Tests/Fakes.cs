@@ -58,7 +58,7 @@ internal sealed class FakeFabric : IFabricService
 
         var profile = Profile(gameVersion);
         Profiles = [profile];
-        return new FabricInstallResult(profile, Created: true, FabricApi: null);
+        return new FabricInstallResult(profile, Created: true);
     }
 
     public static GameProfile Profile(string gameVersion) =>
