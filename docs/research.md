@@ -1,6 +1,8 @@
 # Research
 
-Phase 1 research for MC InstallWin. Date of research: 2026-12-11.
+> Tinderbox was called "MC InstallWin" during the first research phase.
+
+Phase 1 research for Tinderbox. Date of research: 2026-12-11.
 
 **Evidence labels used in this document**
 
@@ -13,7 +15,7 @@ Phase 1 research for MC InstallWin. Date of research: 2026-12-11.
 
 No claim in this document comes from a test on Windows hardware. All tests are planned for the proof of concept (see `docs/feasibility.md`).
 
-**Project goal (decided by the project owner on 2026-12-11):** follow the reference project. MC InstallWin is the Windows counterpart of `kz6fittycent/mc-installer`. It installs and starts the official Minecraft Launcher (Java Edition) and provides a mod manager (Fabric, Modrinth mods and resource packs, `.mrpack` modpacks, profile upgrade). The Android/Bedrock route (section 2) and the Android-specific parts of sections 4 and 5 are kept as a record of the evaluation only.
+**Project goal (decided by the project owner on 2026-12-11):** follow the reference project. Tinderbox is the Windows counterpart of `kz6fittycent/mc-installer`. It installs and starts the official Minecraft Launcher (Java Edition) and provides a mod manager (Fabric, Modrinth mods and resource packs, `.mrpack` modpacks, profile upgrade). The Android/Bedrock route (section 2) and the Android-specific parts of sections 4 and 5 are kept as a record of the evaluation only.
 
 ## Contents
 
@@ -38,7 +40,7 @@ No claim in this document comes from a test on Windows hardware. All tests are p
 - **[D]** The user signs in with a Microsoft account inside the official Mojang launcher (wiki *Installing*, *Home*).
 - **[V]** It is a fork of `nsg/snap-minecraft` (MIT). It does not derive from minecraft-linux / mcpelauncher.
 
-**Consequence:** the reference gives general launcher patterns only. The core problem of MC InstallWin (run the Android edition, bought on Google Play, on Windows) has no implementation in the reference.
+**Consequence:** the reference gives general launcher patterns only. The core problem of Tinderbox (run the Android edition, bought on Google Play, on Windows) has no implementation in the reference.
 
 ### 1.2 Repository facts
 
@@ -71,7 +73,7 @@ No claim in this document comes from a test on Windows hardware. All tests are p
 - **[V]** Linux with snapd, x86-64 only. ARM request (#10) closed because the Mojang launcher is x86-64 only.
 - **[V]** Known issues: strict confinement and non-system drives (#28), start failures on Ubuntu 26.04 (#49, #57), GPU selection (#33).
 
-### 1.5 Classification for MC InstallWin
+### 1.5 Classification for Tinderbox
 
 **Reusable (patterns only, MIT, attribute if code is copied):**
 - Update check with stored `Last-Modified`/ETag and offline fallback.
@@ -95,7 +97,7 @@ No claim in this document comes from a test on Windows hardware. All tests are p
 | GPU environment variables | Windows per-app GPU preference |
 
 **Different approach required:**
-- **Get the game.** The reference downloads a vendor binary from a public URL. MC InstallWin must not download the APK. The user installs it from Google Play inside the official Android environment, with the user's own account.
+- **Get the game.** The reference downloads a vendor binary from a public URL. Tinderbox must not download the APK. The user installs it from Google Play inside the official Android environment, with the user's own account.
 - **Game updates** come from Google Play inside the Android environment. Launcher updates use a Windows mechanism.
 - **Data and backups.** Bedrock data is inside the Android app sandbox. **[H]** A supported route (in-game export, shared storage) must be confirmed.
 - **Mods.** Fabric/Modrinth does not apply. Bedrock uses add-ons (`.mcpack`, `.mcaddon`).
@@ -239,7 +241,7 @@ Android SDK License Agreement, dated 2021-07-27 (https://developer.android.com/s
 
 - **§2.1–2.2:** the user must agree before use. "By clicking to accept and/or using this SDK, you hereby agree."
 - **§3.4:** "you may not copy (except for backup purposes), modify, adapt, redistribute … the SDK or any part of the SDK."
-  - **Consequence:** MC InstallWin must not bundle or mirror cmdline-tools, the emulator or system images. It downloads them from Google's repository on the user's computer.
+  - **Consequence:** Tinderbox must not bundle or mirror cmdline-tools, the emulator or system images. It downloads them from Google's repository on the user's computer.
 - **§3.5:** open-source components follow their own licences.
 - **§6.1:** usage statistics need consent.
 - **§3.1:** the licence is granted "solely to develop applications for compatible implementations of Android."
@@ -329,13 +331,13 @@ Checked on 2026-12-11.
   - "we need all game downloads and updates to come from a source that we authorize". "you must not distribute anything we've made".
   - "You may develop tools, plug-ins and services as long as they do not seem official or approved by us, such as by using our logos."
   - Mods may be distributed. Modded versions of the game may not.
-- **[H]** Consequence: MC InstallWin downloads the installer from Mojang's own URL at runtime or opens the Microsoft Store. It never bundles or mirrors the installer, the game or Java.
+- **[H]** Consequence: Tinderbox downloads the installer from Mojang's own URL at runtime or opens the Microsoft Store. It never bundles or mirrors the installer, the game or Java.
 - **[V]** Usage Guidelines (https://www.minecraft.net/en-us/usage-guidelines):
   - "Minecraft" can appear only in a secondary title or description, not as the primary name.
   - "Our name" includes "names which are confusingly similar".
   - No Minecraft logos or brand assets.
   - Required disclaimer: "NOT AN OFFICIAL MINECRAFT [PRODUCT]. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT", plus who is responsible and how to contact them.
-- **[H] Naming risk:** "MC InstallWin" does not contain "Minecraft", but "MC" can be read as confusingly similar. A safer pattern: a distinctive name plus the subtitle "a launcher helper for Minecraft: Java Edition". Decision for the project owner (see `docs/feasibility.md`).
+- **[H] Naming risk:** "Tinderbox" does not contain "Minecraft", but "MC" can be read as confusingly similar. A safer pattern: a distinctive name plus the subtitle "a launcher helper for Minecraft: Java Edition". Decision for the project owner (see `docs/feasibility.md`).
 - **[V]** Reference project (MIT), Fabric (Apache-2.0): compatible with any licence we choose. Keep notices if code is copied.
 
 ---
@@ -346,4 +348,4 @@ Checked on 2026-12-11.
 - **[C]** Antivirus false positives on launchers and mod managers (example: https://github.com/PrismLauncher/PrismLauncher/issues/4196).
 - **[D]** Long paths: MAX_PATH is 260. Longer paths need `LongPathsEnabled=1` (HKLM, admin) and `longPathAware` in the manifest, or `\\?\` paths (https://learn.microsoft.com/windows/win32/fileio/maximum-file-path-limitation). **[H]** Validate `.mrpack` path length.
 - **[D]** OneDrive Known Folder Move does not cover AppData. **[H]** Folder redirection can move `AppData\Roaming`. Resolve with `Environment.SpecialFolder.ApplicationData`. Never hard-code.
-- **[H]** All writes are per user (`.minecraft`). MC InstallWin installs per user without admin.
+- **[H]** All writes are per user (`.minecraft`). Tinderbox installs per user without admin.

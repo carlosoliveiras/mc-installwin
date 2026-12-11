@@ -8,3 +8,4 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - Research, feasibility, architecture and implementation plan documents.
 - Architecture decision records 0001–0004.
 - Contribution guide and branch rules.
+- MIT licence. Product name Tinderbox (ADR 0005).
