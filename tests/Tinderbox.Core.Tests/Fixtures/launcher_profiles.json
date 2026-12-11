@@ -1,0 +1,55 @@
+{
+  "profiles": {
+    "a1b2c3": {
+      "created": "1970-01-01T00:00:00.000Z",
+      "icon": "Grass",
+      "lastUsed": "2026-11-01T10:00:00.000Z",
+      "lastVersionId": "latest-release",
+      "name": "",
+      "type": "latest-release"
+    },
+    "fabric-loader-1.21.10": {
+      "created": "2026-10-01T10:00:00.000Z",
+      "icon": "data:image/png;base64,AAAA",
+      "lastUsed": "2026-10-02T10:00:00.000Z",
+      "lastVersionId": "fabric-loader-0.19.0-1.21.10",
+      "name": "fabric-loader-1.21.10",
+      "type": "custom",
+      "javaArgs": "-Xmx4G",
+      "resolution": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "tinderbox-pack-cozy": {
+      "icon": "Crafting_Table",
+      "lastVersionId": "fabric-loader-0.20.1-1.21.9",
+      "name": "Cozy Pack",
+      "type": "custom",
+      "gameDir": "profiles/pack-cozy"
+    },
+    "tinderbox-pack-vanilla": {
+      "icon": "Crafting_Table",
+      "lastVersionId": "1.21.9",
+      "name": "Vanilla Pack",
+      "type": "custom",
+      "gameDir": "profiles/pack-vanilla"
+    }
+  },
+  "settings": {
+    "crashAssistance": true,
+    "enableAdvanced": false,
+    "keepLauncherOpen": false,
+    "locale": "en-us",
+    "showMenu": false,
+    "soundOn": false
+  },
+  "version": 3,
+  "futureLauncherKey": {
+    "nested": [
+      1,
+      2.5,
+      "Fábrica"
+    ]
+  }
+}
