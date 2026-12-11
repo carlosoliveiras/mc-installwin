@@ -1,5 +1,38 @@
 # MC InstallWin
 
-A Windows desktop launcher to install, configure, manage and run Minecraft Bedrock Edition (Android) on Windows, using the player's own Google account and Google Play licence.
+A Windows app that installs and starts the official Minecraft Launcher (Java Edition) and manages Fabric mods, resource packs and modpacks from Modrinth.
 
-> **Status:** research and planning phase. No application code yet. See `docs/` once available.
+It is the Windows counterpart of [kz6fittycent/mc-installer](https://github.com/kz6fittycent/mc-installer) (Linux snap).
+
+> **Status:** planning. There is no application yet. Nothing below is a released feature.
+>
+> NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+
+## Planned features
+
+- Find, install and start the official Minecraft Launcher. You sign in with your own Microsoft account inside Mojang's launcher. This app never sees your credentials.
+- Install Fabric profiles without Java.
+- Search and install Fabric mods and resource packs from Modrinth, with required dependencies.
+- Import Modrinth modpacks (`.mrpack`).
+- Upgrade a Fabric profile and its mods to a newer Minecraft version, with a backup.
+
+## Platforms
+
+Planned: Windows 10 and Windows 11, x64. Not validated yet.
+
+## Documentation
+
+- [Research](docs/research.md)
+- [Feasibility](docs/feasibility.md)
+- [Architecture](docs/architecture.md)
+- [Implementation plan](docs/implementation-plan.md)
+- [Architecture decisions](docs/decisions/)
+- [Reference project inventory](docs/reference/mc-installer-inventory.md)
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licence
+
+Not chosen yet.
