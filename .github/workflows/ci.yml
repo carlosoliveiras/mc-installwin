@@ -47,3 +47,27 @@ jobs:
           name: test-results
           path: TestResults/
           if-no-files-found: ignore
+
+      # PoC build for manual tests on Windows. Not signed, not a release (Phase 6).
+      - name: Publish win-x64 single file
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/dev'
+        run: dotnet publish src/Tinderbox.App --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true --output publish
+
+      - name: Check single file
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/dev'
+        shell: pwsh
+        run: |
+          $files = @(Get-ChildItem publish -File -Recurse)
+          $files | Format-Table Name, Length
+          if ($files.Count -ne 1 -or $files[0].Name -ne 'Tinderbox.exe') {
+            throw "publish/ must contain only Tinderbox.exe"
+          }
+
+      - name: Upload tinderbox-win-x64
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/dev'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tinderbox-win-x64
+          path: publish/Tinderbox.exe
+          retention-days: 14
+          if-no-files-found: error
