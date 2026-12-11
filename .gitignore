@@ -1,0 +1,31 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+local.settings.*
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+*.tmp
+
+# Build output (refined once the stack is chosen)
+bin/
+obj/
+dist/
+build/
+out/
+target/
+node_modules/
