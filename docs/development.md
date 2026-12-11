@@ -39,3 +39,7 @@ dotnet run --project src/Tinderbox.App
 - Every warning is an error. Fix the cause; suppress only with a comment that says why.
 - Package versions live only in `Directory.Packages.props`.
 - Line endings are LF everywhere (`.gitattributes`, `.editorconfig`).
+
+## CI
+
+`.github/workflows/ci.yml` runs on `windows-latest` for every PR and push to `dev` and `main`: restore, Release build, test, `dotnet format --verify-no-changes`. Test results (`.trx`) are uploaded as the `test-results` artifact. Actions are pinned by commit SHA; update the SHA and the version comment together.
