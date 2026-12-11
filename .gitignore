@@ -21,7 +21,7 @@ logs/
 tmp/
 *.tmp
 
-# Build output (refined once the stack is chosen)
+# Build output
 bin/
 obj/
 dist/
@@ -29,3 +29,25 @@ build/
 out/
 target/
 node_modules/
+artifacts/
+publish/
+Releases/
+
+# .NET / Visual Studio / Rider
+.vs/
+*.user
+*.suo
+*.userprefs
+*.rsuser
+*.DotSettings.user
+launchSettings.json
+*.nupkg
+*.snupkg
+
+# Tests and coverage
+TestResults/
+*.trx
+coverage*.json
+coverage*.xml
+*.coverage
+*.coveragexml
