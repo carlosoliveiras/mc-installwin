@@ -11,7 +11,7 @@ public sealed partial class MainViewModel : ObservableObject
 {
     public const string GenericError = "Something went wrong. Please try again.";
 
-    private static readonly TimeSpan _defaultPollInterval = TimeSpan.FromSeconds(2);
+    private static readonly TimeSpan DefaultPollInterval = TimeSpan.FromSeconds(2);
 
     private readonly ILauncherService _launcher;
     private readonly IFabricService _fabric;
@@ -21,7 +21,7 @@ public sealed partial class MainViewModel : ObservableObject
     {
         _launcher = launcher;
         _fabric = fabric;
-        _pollInterval = pollInterval ?? _defaultPollInterval;
+        _pollInterval = pollInterval ?? DefaultPollInterval;
     }
 
     public ObservableCollection<GameVersion> GameVersions { get; } = [];

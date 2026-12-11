@@ -9,7 +9,7 @@ namespace Tinderbox.App.Tests.ViewModels;
 
 public class MainViewModelTests
 {
-    private static readonly LauncherInstallation _store = new(LauncherKind.Store, "C:\\mc.exe", "2.31.1");
+    private static readonly LauncherInstallation Store = new(LauncherKind.Store, "C:\\mc.exe", "2.31.1");
 
     private readonly FakeLauncher _launcher = new();
     private readonly FakeFabric _fabric = new();
@@ -36,7 +36,7 @@ public class MainViewModelTests
     [AvaloniaFact]
     public async Task Shows_installed_with_kind_and_version_and_allows_open()
     {
-        _launcher.State = new(LauncherStatus.Installed, _store);
+        _launcher.State = new(LauncherStatus.Installed, Store);
         var vm = Create();
         await vm.RefreshStateAsync(CancellationToken.None);
 
@@ -60,7 +60,7 @@ public class MainViewModelTests
     [AvaloniaFact]
     public async Task Running_shows_banner_flag_and_blocks_install_and_open()
     {
-        _launcher.State = new(LauncherStatus.Running, _store);
+        _launcher.State = new(LauncherStatus.Running, Store);
         var vm = await LoadedAsync(Create());
 
         Assert.Equal("Running", vm.LauncherText);
@@ -76,9 +76,9 @@ public class MainViewModelTests
         using var cts = new CancellationTokenSource();
         var run = vm.RunAsync(cts.Token);
 
-        _launcher.State = new(LauncherStatus.Running, _store);
+        _launcher.State = new(LauncherStatus.Running, Store);
         await WaitUntilAsync(() => vm.IsLauncherRunning);
-        _launcher.State = new(LauncherStatus.Installed, _store);
+        _launcher.State = new(LauncherStatus.Installed, Store);
         await WaitUntilAsync(() => !vm.IsLauncherRunning);
 
         await cts.CancelAsync();
@@ -160,7 +160,7 @@ public class MainViewModelTests
     [AvaloniaFact]
     public async Task Launcher_start_failure_shows_message()
     {
-        _launcher.State = new(LauncherStatus.Installed, _store);
+        _launcher.State = new(LauncherStatus.Installed, Store);
         var vm = Create();
         await vm.RefreshStateAsync(CancellationToken.None);
         _launcher.Failure = new TinderboxException("No Minecraft Launcher found.");
