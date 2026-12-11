@@ -43,3 +43,20 @@ dotnet run --project src/Tinderbox.App
 ## CI
 
 `.github/workflows/ci.yml` runs on `windows-latest` for every PR and push to `dev` and `main`: restore, Release build, test, `dotnet format --verify-no-changes`. Test results (`.trx`) are uploaded as the `test-results` artifact. Actions are pinned by commit SHA; update the SHA and the version comment together.
+
+### PoC build (`tinderbox-win-x64`)
+
+On every PR and every push to `dev`, CI also publishes the App as one self-contained `Tinderbox.exe` for Windows x64 (no .NET install needed) and uploads it as the artifact `tinderbox-win-x64`, kept for 14 days. It is **not signed** and not a release: Windows SmartScreen may warn ("More info" → "Run anyway").
+
+Download:
+
+- Web: GitHub → **Actions** → the `CI` run of the PR or `dev` commit → **Artifacts** → `tinderbox-win-x64` (a zip with `Tinderbox.exe`).
+- CLI: `gh run download <run-id> --name tinderbox-win-x64` (find the id with `gh run list --branch dev --workflow CI`).
+
+Same build locally (works from Linux too):
+
+```sh
+dotnet publish src/Tinderbox.App -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
+```
+
+Avalonia's native DLLs (Skia, HarfBuzz, ANGLE) are inside the exe (`IncludeNativeLibrariesForSelfExtract`) and are extracted to `%TEMP%\.net\Tinderbox\` on first start. Symbols are embedded in the DLLs (`DebugType=embedded`); native `.pdb` files are left out.
