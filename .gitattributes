@@ -1,0 +1,7 @@
+# Keep LF in the repository and in every checkout, so `dotnet format`
+# gives the same result on Windows and Linux.
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
+*.jpg binary
