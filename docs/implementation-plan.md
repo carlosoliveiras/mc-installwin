@@ -7,7 +7,8 @@ Owners: **BE** = Backend agent (Core), **FE** = Frontend agent (App), **PM** = c
 ## Phase 2 — Architecture (this PR)
 
 - [x] `docs/research.md`, `docs/feasibility.md`, `docs/architecture.md`, this plan, ADRs 0001–0004.
-- [ ] Owner decisions: name, licence, Windows test machine, signing route, MVP scope (`feasibility.md` §7).
+- [x] Owner decisions: name (Tinderbox), licence (MIT), Windows tests by the owner.
+- [ ] Open: signing route, MVP scope (`feasibility.md` §7).
 
 ## Phase 3 — Proof of concept
 

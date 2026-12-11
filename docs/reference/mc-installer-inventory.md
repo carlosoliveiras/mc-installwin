@@ -3,7 +3,7 @@
 Feature inventory of the reference project, used to plan the Windows reimplementation.
 Source: commit `cb53591` on `master` (2026-11-21), read through the GitHub API, and all 11 wiki pages. No code was executed. Line numbers refer to that commit.
 
-The reference is MIT-licensed. If MC InstallWin copies code (not only ideas), keep the MIT notice.
+The reference is MIT-licensed. If Tinderbox copies code (not only ideas), keep the MIT notice.
 
 **Labels:** [V] verified in code (file:line) · [D] README, wiki or commit message · [H] our inference
 

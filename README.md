@@ -1,4 +1,6 @@
-# MC InstallWin
+# Tinderbox
+
+*A launcher helper for Minecraft: Java Edition.*
 
 A Windows app that installs and starts the official Minecraft Launcher (Java Edition) and manages Fabric mods, resource packs and modpacks from Modrinth.
 
@@ -35,4 +37,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
-Not chosen yet.
+[MIT](LICENSE).
+
+Minecraft is a trademark of Mojang Synergies AB. Tinderbox is not affiliated with Mojang or Microsoft.

@@ -1,4 +1,4 @@
-# Contributing to MC InstallWin
+# Contributing to Tinderbox
 
 Thank you for your interest in contributing. This document describes the Git workflow, commit conventions and review rules that every change must follow.
 

@@ -9,7 +9,7 @@ The first brief asked for Minecraft Bedrock for Android (Google Play) on Windows
 
 ## Decision
 
-MC InstallWin follows the reference: it installs, updates and starts the official Minecraft Launcher (Java Edition) on Windows and provides a Fabric / Modrinth mod manager.
+Tinderbox follows the reference: it installs, updates and starts the official Minecraft Launcher (Java Edition) on Windows and provides a Fabric / Modrinth mod manager.
 
 ## Consequences
 

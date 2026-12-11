@@ -6,7 +6,7 @@ Date: 2026-12-11. Inputs: [`research.md`](research.md), [`reference/mc-installer
 
 ## 1. Goal
 
-MC InstallWin is the Windows counterpart of `kz6fittycent/mc-installer`:
+Tinderbox is the Windows counterpart of `kz6fittycent/mc-installer`:
 
 1. Install, update and start the **official** Minecraft Launcher (Java Edition). The player signs in with a Microsoft account inside Mojang's launcher.
 2. Provide a mod manager: Fabric profiles, Modrinth mods and resource packs, `.mrpack` modpack import, profile upgrade to a new Minecraft version.
@@ -28,11 +28,11 @@ The Android/Bedrock route from the first brief was evaluated and not selected (`
 | `.mrpack` import | ✓ | Path attacks, long paths | **[D]** format spec |
 | Profile upgrade | ✓ | Mods without a build for the target | **[V]** reference logic |
 | Per-user install, no admin | ✓ | SmartScreen without signing | **[D]** Velopack, Microsoft docs |
-| Auto-update of MC InstallWin | ✓ | Feed has no signature of its own | **[D]** Velopack SHA256 — add Authenticode check |
+| Auto-update of Tinderbox | ✓ | Feed has no signature of its own | **[D]** Velopack SHA256 — add Authenticode check |
 
 ## 3. What changes compared with the reference
 
-| Reference (Linux) | MC InstallWin (Windows) |
+| Reference (Linux) | Tinderbox (Windows) |
 |---|---|
 | Downloads `Minecraft.tar.gz` and runs it from the snap folder | Detects the Store launcher. If missing: opens the Microsoft Store page or downloads `MinecraftInstaller.exe` from Mojang and starts it. The Store updates the launcher afterwards |
 | `Last-Modified` check on each start | Not needed for the Store launcher. Kept only for the installer download cache |
@@ -57,7 +57,7 @@ The Android/Bedrock route from the first brief was evaluated and not selected (`
 
 | # | Risk | Impact | Mitigation |
 |---|---|---|---|
-| R1 | **Product name.** Usage Guidelines forbid names "confusingly similar" to Minecraft. "MC" can be read that way | Takedown request, rename after release | Decide the name before the first public build. Use the required disclaimer |
+| R1 | **Product name.** Usage Guidelines forbid names "confusingly similar" to Minecraft | Takedown request | **Resolved:** product renamed to Tinderbox (ADR 0005). Required disclaimer in app and README |
 | R2 | Launcher overwrites `launcher_profiles.json` while it runs | Lost profiles | Block profile edits while the launcher runs. Backups. Read-modify-write that keeps unknown keys |
 | R3 | Store/GDK launcher layout changes | Detection or start fails | Resolve the package by family name at runtime. Fallback to legacy paths. Clear error and manual path setting |
 | R4 | SmartScreen and antivirus false positives | Users cannot install | Authenticode signing (SignPath Foundation or Azure Artifact Signing). Submit false positives to vendors |
@@ -73,21 +73,21 @@ Run on Windows 10 and Windows 11, x64, as a normal user.
 |---|---|---|
 | P1 | Detect Store launcher installed / not installed | Correct state on both machines |
 | P2 | Install path when missing | Store page or official installer opens. Launcher installs |
-| P3 | Start the launcher from MC InstallWin | Launcher window opens |
+| P3 | Start the launcher from Tinderbox | Launcher window opens |
 | P4 | Detect launcher running / closed | State changes within 2 s |
 | P5 | Install Fabric for one game version (no Java on the system) | Profile appears in the launcher. Game starts with Fabric |
 | P6 | Install Fabric API + one Modrinth mod | Mod is loaded in game (mod list) |
 | P7 | Import one `.mrpack` | Game starts with the pack |
 | P8 | Upgrade a profile to a newer version | Mods updated, backup folder present, game starts |
 | P9 | Launcher open during profile edit | Edit is refused with a clear message |
-| P10 | Resource usage | Idle MC InstallWin < 150 MB RAM, near 0 % CPU (target, to measure) |
+| P10 | Resource usage | Idle Tinderbox < 150 MB RAM, near 0 % CPU (target, to measure) |
 
 The PoC is approved only when P1–P9 pass on both Windows versions.
 
 ## 7. Decisions needed from the project owner
 
-1. **Product name** (R1). Keep "MC InstallWin" or choose a distinctive name.
-2. **Licence** of MC InstallWin. Recommendation: MIT (same as the reference).
-3. **Windows test machine** for the PoC (R6).
+1. ~~Product name~~ — decided: Tinderbox (ADR 0005).
+2. ~~Licence~~ — decided: MIT.
+3. ~~Windows test machine~~ — decided: the project owner runs the PoC tests on Windows.
 4. **Code signing** route: SignPath Foundation (free for OSS, shows "SignPath Foundation") or Azure Artifact Signing (USD 9.99/month, US/Canada individuals only).
 5. **MVP scope:** the failed-join helper (reference inventory section 4.4) is proposed for after the MVP.

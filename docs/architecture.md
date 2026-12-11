@@ -27,7 +27,7 @@ Status: **proposed**, waiting for approval. Decisions: [`decisions/`](decisions/
 
 ```
 src/
-  McInstallWin.Core/          UI-free logic (Backend agent)
+  Tinderbox.Core/          UI-free logic (Backend agent)
     Launcher/                 locate, install, start, running-state
     Profiles/                 launcher_profiles.json store, backups
     Fabric/                   Fabric Meta client, version JSON install
@@ -37,11 +37,11 @@ src/
     Upgrade/                  plan and apply profile upgrade
     IO/                       PathGuard, AtomicFile, Downloader (hash + host allowlist)
     Diagnostics/              environment report, log export
-  McInstallWin.App/           Avalonia UI (Frontend agent)
+  Tinderbox.App/           Avalonia UI (Frontend agent)
     Views/ ViewModels/
 tests/
-  McInstallWin.Core.Tests/
-  McInstallWin.App.Tests/
+  Tinderbox.Core.Tests/
+  Tinderbox.App.Tests/
 docs/
 ```
 
@@ -79,7 +79,7 @@ public interface IFabricService
 }
 ```
 
-- Errors that the user must see are `McInstallWinException` with a plain message. Other exceptions are logged and shown as a generic error with a log reference.
+- Errors that the user must see are `TinderboxException` with a plain message. Other exceptions are logged and shown as a generic error with a log reference.
 - Long operations take `CancellationToken` and report `IProgress<T>`.
 - The Backend agent publishes the full interface set in `docs/contracts/core-api.md` before the Frontend agent binds to it.
 
@@ -101,15 +101,15 @@ A banner and disabled buttons show when the launcher runs (same rule as the refe
 | Path | Owner | Notes |
 |---|---|---|
 | `%APPDATA%\.minecraft\` | Mojang launcher | We write only `launcher_profiles.json`, `versions\fabric-loader-*`, `profiles\fabric-*`, `profiles\pack-*`, `mods\`, `resourcepacks\`, `options.txt` (pack entry) |
-| `%APPDATA%\.minecraft\mc-installwin-backups\` | MC InstallWin | Rotating profile backups |
-| `%LOCALAPPDATA%\McInstallWin\` | Velopack | App binaries |
-| `%LOCALAPPDATA%\McInstallWin\data\` | MC InstallWin | Settings, logs, download cache |
+| `%APPDATA%\.minecraft\tinderbox-backups\` | Tinderbox | Rotating profile backups |
+| `%LOCALAPPDATA%\Tinderbox\` | Velopack | App binaries |
+| `%LOCALAPPDATA%\Tinderbox\data\` | Tinderbox | Settings, logs, download cache |
 
 ## 8. Update channels
 
 - `dev`: builds from the `dev` branch, published as GitHub pre-releases. Opt-in in Settings.
 - `stable`: only from tags on `main`, after owner approval. Never published automatically.
-- Velopack checks SHA256 per package. MC InstallWin also checks the Authenticode signature of the new binaries before it applies an update.
+- Velopack checks SHA256 per package. Tinderbox also checks the Authenticode signature of the new binaries before it applies an update.
 
 ## 9. Future Linux support (not in scope)
 
