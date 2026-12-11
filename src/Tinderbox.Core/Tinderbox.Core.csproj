@@ -2,6 +2,8 @@
 
   <PropertyGroup>
     <RootNamespace>Tinderbox.Core</RootNamespace>
+    <!-- Win32 P/Invoke with pointers (Launcher/WindowsLauncherPlatform.cs). -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <ItemGroup>
