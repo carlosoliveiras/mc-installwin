@@ -63,6 +63,22 @@ jobs:
             throw "publish/ must contain only Tinderbox.exe"
           }
 
+      - name: Startup smoke test
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/dev'
+        shell: pwsh
+        run: |
+          $start = Get-Date
+          $p = Start-Process publish/Tinderbox.exe -PassThru
+          Start-Sleep -Seconds 20
+          if ($p.HasExited) {
+            Get-WinEvent -FilterHashtable @{ LogName = 'Application'; StartTime = $start } -ErrorAction SilentlyContinue |
+              Where-Object { $_.ProviderName -in '.NET Runtime', 'Application Error', 'Windows Error Reporting' } |
+              Format-List TimeCreated, ProviderName, Message
+            throw "Tinderbox.exe exited during start-up with code $($p.ExitCode)"
+          }
+          Stop-Process -Id $p.Id -Force
+          Write-Host "Tinderbox.exe still running after 20 s"
+
       - name: Upload tinderbox-win-x64
         if: github.event_name == 'pull_request' || github.ref == 'refs/heads/dev'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
